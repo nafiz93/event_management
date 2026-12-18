@@ -1,12 +1,13 @@
 
 import express, { type Application, type Request, type Response } from "express"
 import config from "./config/env";
+import { authRouter } from "./modules/auth/auth.route";
 
 
 export const  app:Application=express();
 export const port =config.port;
 
-app.get('/',(req:Request,res:Response)=>{
-    res.send("hello world")
-});
+app.use(express.json());
 
+app.use("/app/v1/auth",authRouter);
+app.use("/app/v1/auth",authRouter)
