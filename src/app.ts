@@ -10,4 +10,3 @@ export const port =config.port;
 app.use(express.json());
 
 app.use("/app/v1/auth",authRouter);
-app.use("/app/v1/auth",authRouter)
