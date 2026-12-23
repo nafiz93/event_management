@@ -1,7 +1,7 @@
 import { pool } from "../../config/db";
 import config from "../../config/env";
 import bcrypt from "bcrypt";
-import type { Iuser } from "../../utils/type";
+import type { Iuser, UserRow } from "../../utils/type";
 import jwt from "jsonwebtoken";
 import type { StringValue } from "ms";
 
@@ -26,12 +26,21 @@ VALUES ($1, $2, $3,$4) RETURNING * `,
 
   } 
 
+const createPayload=(user:UserRow)=>{
+
+  return{
+    id:user.id,
+    role:user.role
+  }
+}
+
+export type jwtPayload=ReturnType<typeof createPayload>
   
   const loginUser = async (paylaod: { email: string; password: string }) => {
 
   const { email, password } = paylaod;
 
-  const result = await pool.query(
+  const result = await pool.query<UserRow>(
     `
         
         SELECT * FROM users WHERE email=$1
@@ -42,17 +51,21 @@ VALUES ($1, $2, $3,$4) RETURNING * `,
 
   
 
-  if (result.rowCount === 0) {
+  if (!result.rows[0]) {
     throw new Error("incorrect credentials");
   }
+
+
   const isPasswordMatched = await bcrypt.compare(
     password,
-    result.rows[0].password,
+    result.rows[0].password ,
   );
   if (!isPasswordMatched) {
     throw new Error("Incorrect credentials");
   }
-  const jwtPayload = {
+
+  
+  const jwtPayload:jwtPayload= {
     id: result.rows[0].id,
     role: result.rows[0].role,
   };
@@ -64,13 +77,6 @@ VALUES ($1, $2, $3,$4) RETURNING * `,
 
 return  accessToken;
 };
-
-
-
-
-
-
-
 
 export const authService = {
   
