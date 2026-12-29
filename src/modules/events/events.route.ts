@@ -6,4 +6,6 @@ const route=Router();
 
 export const eventRoute=route;
 
-eventRoute.post("/",auth("organizer"),eventController.postEvent)
+eventRoute.post("/",auth("organizer"),eventController.postEvent);
+
+eventRoute.get("/",eventController.getEvent);

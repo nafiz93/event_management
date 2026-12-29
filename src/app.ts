@@ -11,6 +11,6 @@ export const port =config.port;
 app.use(express.json());
 
 
-app.use("/app/v1/auth",authRouter);
+app.use("/api/v1/auth",authRouter);
 
-app.use("/app/v1/events",eventRoute)
+app.use("/api/v1/events",eventRoute)
