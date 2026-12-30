@@ -45,7 +45,21 @@ const getEventInDatabase = async (payload:any) => {
 return result.rows;
 };
 
+const getSingleEventFromDatabase=async(payload:any)=> {
+    
+  const {id}=payload;
+
+  const result= await pool.query(`
+    
+            SELECT * FROM events WHERE id=$1
+
+    `,[id]);
+
+    return result
+}
+
 export const eventService = {
   postEventInDatabase,
   getEventInDatabase,
+  getSingleEventFromDatabase
 };
