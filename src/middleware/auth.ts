@@ -1,9 +1,9 @@
 import type { NextFunction, Request, Response } from "express";
-import type { Role } from "../utils/type";
 import type { jwtPayload } from "../modules/auth/auth.service";
 import jwt from "jsonwebtoken";
 import config from "../config/env";
 import { pool } from "../config/db";
+import type { Role } from "../types/type";
 
 //set the outer function with the peramere
 export const auth = (...role: Role[]) => {

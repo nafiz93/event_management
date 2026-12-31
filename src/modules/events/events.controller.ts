@@ -21,6 +21,8 @@ const postEvent = async (req: Request, res: Response) => {
 
 const getEvent = async (req: Request, res: Response) => {
   try {
+
+    
     const result = await eventService.getEventInDatabase(req.query);
     res.status(201).json({
       success: true,

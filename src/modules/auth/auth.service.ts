@@ -1,9 +1,9 @@
 import { pool } from "../../config/db";
 import config from "../../config/env";
 import bcrypt from "bcrypt";
-import type { Iuser, UserRow } from "../../utils/type";
 import jwt from "jsonwebtoken";
 import type { StringValue } from "ms";
+import type { Iuser, UserRow } from "../../types/type";
 
 const signup = async (payload: Iuser) => {
   
